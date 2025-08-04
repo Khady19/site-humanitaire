@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}Partenaires - Malia Humanitaire{% endblock %}
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">Nos partenaires</h1>
+    <div class="row">
+        {% if partenaires|length > 0 %}
+            {% for partenaire in partenaires %}
+                <div class="col-md-3 mb-4 text-center">
+                    <img src="{{ asset('images/partenaires/' ~ partenaire.logo) }}" alt="Logo du partenaire {{ partenaire.nom }}" class="img-fluid mb-2" style="max-height:80px;">
+                    <h5>{{ partenaire.nom }}</h5>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center my-5">
+                <p class="text-muted">Aucun partenaire pour le moment.</p>
+                <a href="{{ path('app_partenaire_proposer') }}" class="btn btn-primary btn-lg mt-3">Proposer un partenariat</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

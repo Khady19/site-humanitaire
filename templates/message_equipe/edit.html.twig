@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit MessageEquipe{% endblock %}
+
+{% block body %}
+    <h1>Edit MessageEquipe</h1>
+
+    {{ include('message_equipe/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_message_equipe_index') }}">back to list</a>
+
+    {{ include('message_equipe/_delete_form.html.twig') }}
+{% endblock %}

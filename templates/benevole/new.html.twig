@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+{% block title %}Devenir bénévole - Malia Humanitaire{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .benevole-bg {
+        background: linear-gradient(135deg, #e6f2ea 60%, #fff 100%);
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+    .benevole-card {
+        max-width: 520px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        padding: 38px 32px 32px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .benevole-card h1 {
+        color: #1a7f4f;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 2.1rem;
+    }
+    .benevole-card .subtitle {
+        color: #555;
+        font-size: 1.08rem;
+        margin-bottom: 22px;
+        text-align: center;
+    }
+    .benevole-card .form-label {
+        color: #1a7f4f;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+    .benevole-card .form-control {
+        border-radius: 10px;
+        border: 1.5px solid #e6f2ea;
+        margin-bottom: 16px;
+        font-size: 1.08rem;
+    }
+    .benevole-card textarea.form-control {
+        min-height: 90px;
+    }
+    .benevole-card .btn-benevole {
+        background: #1a7f4f;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 0;
+        width: 100%;
+        font-size: 1.15rem;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: background 0.2s;
+    }
+    .benevole-card .btn-benevole:hover {
+        background: #145c38;
+    }
+    .benevole-card .icon-volunteer {
+        font-size: 2.8rem;
+        color: #ffd600;
+        margin-bottom: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="benevole-bg">
+    <div class="benevole-card">
+        <span class="icon-volunteer"><i class="fas fa-hands-helping"></i></span>
+        <h1>Devenir bénévole</h1>
+        <div class="subtitle">Rejoignez notre équipe et agissez concrètement pour un Mali solidaire !</div>
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn btn-benevole">Envoyer ma candidature</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

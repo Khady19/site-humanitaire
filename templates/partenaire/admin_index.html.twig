@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des partenaires{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">Gestion des partenaires</h1>
+    <div class="mb-3 text-end">
+        <a href="#" class="btn btn-success disabled"><i class="fas fa-plus"></i> Ajouter un partenaire</a>
+    </div>
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Nom</th>
+                <th>Logo</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for partenaire in partenaires %}
+                <tr>
+                    <td>{{ partenaire.nom }}</td>
+                    <td><img src="{{ asset('images/partenaires/' ~ partenaire.logo) }}" alt="Logo" style="max-height:40px;"></td>
+                    <td>
+                        {% if partenaire.statut == 'valide' %}
+                            <span class="badge bg-success">Validé</span>
+                        {% elseif partenaire.statut == 'en_attente' %}
+                            <span class="badge bg-warning text-dark">En attente</span>
+                        {% else %}
+                            <span class="badge bg-danger">Refusé</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-warning me-2 disabled"><i class="fas fa-edit"></i> Modifier</a>
+                        <form action="{{ path('admin_partenaire_supprimer', {'id': partenaire.id}) }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce partenaire ?')">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </form>
+                        {% if partenaire.statut != 'valide' %}
+                            <form action="{{ path('admin_partenaire_valider', {'id': partenaire.id}) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    <i class="fas fa-check"></i> Valider
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if partenaire.statut != 'refuse' %}
+                            <form action="{{ path('admin_partenaire_refuser', {'id': partenaire.id}) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-secondary">
+                                    <i class="fas fa-times"></i> Refuser
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} 

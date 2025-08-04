@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Action réalisée{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <a href="{{ path('actionrealisee_index') }}" class="btn btn-link">&larr; Retour à la liste</a>
+    <h1>{{ action.type|capitalize }} à {{ action.lieu }}</h1>
+    <h5 class="text-muted">{{ action.date|date('d/m/Y') }}</h5>
+    <p><strong>Description :</strong> {{ action.description }}</p>
+    <p><strong>Bénéficiaires :</strong> {{ action.beneficiaires }}</p>
+    {% if action.photos %}
+        <div class="row mb-3">
+            {% for photo in action.photos %}
+                <div class="col-md-3 col-6 mb-2">
+                    <img src="{{ asset('uploads/images/' ~ photo) }}" class="img-fluid rounded shadow-sm" alt="Photo action">
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if action.temoignages %}
+        <div class="alert alert-info">
+            <strong>Témoignages :</strong><br>
+            {{ action.temoignages|nl2br }}
+        </div>
+    {% endif %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('actionrealisee_edit', {'id': action.id}) }}" class="btn btn-secondary">Modifier</a>
+        <form method="post" action="{{ path('actionrealisee_delete', {'id': action.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette action ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ action.id) }}">
+            <button class="btn btn-danger">Supprimer</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %} 

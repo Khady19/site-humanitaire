@@ -1,0 +1,120 @@
+{% extends 'benevole/base.html.twig' %}
+
+{% block benevole_content %}
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-eye"></i> Détails du bénévole</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h4>{{ benevole.prenom }} {{ benevole.nom }}</h4>
+                    <div class="mb-3">
+                        <p class="benevole-status">
+                            <i class="fas fa-clock"></i> Inscription : {{ benevole.dateInscription|date('d/m/Y') }}
+                        </p>
+                        <div class="mb-3">
+                            <span class="badge benevole-badge {% if benevole.statut == 'en_attente' %}bg-warning{% elseif benevole.statut == 'actif' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ benevole.statut|title }}
+                            </span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5>Contact</h5>
+                                    <p><i class="fas fa-envelope"></i> {{ benevole.email }}</p>
+                                    <p><i class="fas fa-phone"></i> {{ benevole.telephone }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5>Adresse</h5>
+                                    <p>{{ benevole.adresse }}</p>
+                                    <p>{{ benevole.ville }}, {{ benevole.pays }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h5>Motivation</h5>
+                            <p>{{ benevole.motivation }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h5>Compétences</h5>
+                            <p>{{ benevole.competences }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h5>Disponibilité</h5>
+                            <p>{{ benevole.disponibilite }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h5>Domaine d'intérêt</h5>
+                            <p>{{ benevole.domaineInteret }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h5>Missions</h5>
+                            {% if benevole.missions|length > 0 %}
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Mission</th>
+                                                <th>Date</th>
+                                                <th>Projet</th>
+                                                <th>Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for mission in benevole.missions %}
+                                                <tr>
+                                                    <td>{{ mission.mission.titre }}</td>
+                                                    <td>{{ mission.mission.date|date('d/m/Y') }}</td>
+                                                    <td>{{ mission.mission.relation?.nom }}</td>
+                                                    <td>
+                                                        <span class="badge {% if mission.statut == 'en_attente' %}bg-warning{% elseif mission.statut == 'accepte' %}bg-success{% elseif mission.statut == 'refuse' %}bg-danger{% else %}bg-info{% endif %}">
+                                                            {{ mission.statut|title }}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <p class="text-muted">Ce bénévole n'est actuellement affecté à aucune mission.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex flex-column gap-2">
+                            <a href="{{ path('app_benevole_index') }}" class="btn btn-secondary me-2">
+                                <i class="fas fa-arrow-left"></i> Retour
+                            </a>
+                            <a href="{{ path('app_benevole_edit', {'id': benevole.id}) }}" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            {% if benevole.statut == 'en_attente' %}
+                                <form action="{{ path('app_benevole_valider', {'id': benevole.id}) }}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-check"></i> Valider
+                                    </button>
+                                    <input type="hidden" name="_token" value="{{ csrf_token('valider' ~ benevole.id) }}">
+                                </form>
+                            {% endif %}
+                            <form action="{{ path('app_benevole_delete', {'id': benevole.id}) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce bénévole ?')">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </button>
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ benevole.id) }}">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

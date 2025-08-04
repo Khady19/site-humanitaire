@@ -1,0 +1,60 @@
+{% extends 'benevole/base.html.twig' %}
+
+{% block benevole_content %}
+    {% if nb_en_attente > 0 %}
+        <div class="alert alert-warning d-flex align-items-center justify-content-between" style="font-size:1.1rem;">
+            <span><i class="fas fa-hourglass-half me-2"></i> {{ nb_en_attente }} candidature(s) bénévole(s) en attente de validation.</span>
+            <a href="#benevole-en-attente" class="btn btn-sm btn-outline-primary">Voir les candidatures</a>
+        </div>
+    {% endif %}
+    <div class="row">
+        {% for benevole in benevoles %}
+            {% if loop.first and benevole.statut == 'en_attente' %}<span id="benevole-en-attente"></span>{% endif %}
+            <div class="col-md-4 mb-4">
+                <div class="card benevole-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ benevole.prenom }} {{ benevole.nom }}</h5>
+                        <p class="card-text">
+                            <i class="fas fa-envelope"></i> {{ benevole.email }}<br>
+                            <i class="fas fa-phone"></i> {{ benevole.telephone }}
+                        </p>
+                        <div class="benevole-status">
+                            <i class="fas fa-clock"></i> Inscription : {{ benevole.dateInscription|date('d/m/Y') }}
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge benevole-badge {% if benevole.statut == 'en_attente' %}bg-warning{% elseif benevole.statut == 'actif' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ benevole.statut|title }}
+                            </span>
+                        </div>
+                        <div class="mt-3">
+                            <a href="{{ path('app_benevole_show', {'id': benevole.id}) }}" class="btn btn-sm btn-info">
+                                <i class="fas fa-eye"></i> Voir
+                            </a>
+                            <a href="{{ path('app_benevole_edit', {'id': benevole.id}) }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            {% if benevole.statut == 'en_attente' %}
+                                <form action="{{ path('app_benevole_valider', {'id': benevole.id}) }}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check"></i> Valider
+                                    </button>
+                                    <input type="hidden" name="_token" value="{{ csrf_token('valider' ~ benevole.id) }}">
+                                </form>
+                            {% endif %}
+                            <form action="{{ path('app_benevole_delete', {'id': benevole.id}) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce bénévole ?')">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </button>
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ benevole.id) }}">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> Aucun bénévole n'est actuellement enregistré.
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

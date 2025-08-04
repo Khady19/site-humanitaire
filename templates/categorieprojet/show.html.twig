@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la catégorie{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header">
+                <h2>Détails de la catégorie</h2>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Nom :</strong> {{ categorie.nom }}
+                </div>
+                <div class="mb-3">
+                    <strong>Projets associés :</strong>
+                    <ul>
+                        {% for projet in categorie.projets %}
+                            <li>
+                                <a href="{{ path('app_projet_show', {'id': projet.id}) }}">{{ projet.nom }}</a>
+                            </li>
+                        {% else %}
+                            <li>Aucun projet associé</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ path('categorieprojet_edit', {'id': categorie.id}) }}" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Modifier
+                    </a>
+                    <a href="{{ path('categorieprojet_index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

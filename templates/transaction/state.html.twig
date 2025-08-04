@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'état de la transaction{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Modifier l'état de la transaction</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Informations sur le don</h5>
+                <p class="card-text">
+                    <strong>Montant :</strong> {{ transaction.don.montant }} FCFA<br>
+                    <strong>Type de don :</strong> {% if transaction.don.typeDon is not null %}{{ transaction.don.typeDon.libelle }}{% endif %}<br>
+                    <strong>Projet :</strong> {% if transaction.don.projet is not null %}{{ transaction.don.projet.nom }}{% endif %}<br>
+                </p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Modifier l'état</h5>
+                {{ form_start(form) }}
+                {{ form_widget(form.etat) }}
+                {{ form_widget(form.submit) }}
+                {{ form_end(form) }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{{ path('app_don_index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Retour à la liste des dons
+            </a>
+        </div>
+    </div>
+{% endblock %}

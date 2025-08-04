@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Alertes - Maliahumanitaire{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-primary">Gestion des Alertes</h2>
+                <p class="lead">Configurez et gérez les seuils d'alerte pour votre organisation</p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Seuils d'Alerte</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Valeur</th>
+                                        <th>Description</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for seuil in seuils %}
+                                    <tr>
+                                        <td>{{ seuil.getType() }}</td>
+                                        <td>
+                                            {% if seuil.getType() == 'budget' %}
+                                                {{ seuil.getValeur()|number_format(2, ',', ' ') }} €
+                                            {% elseif seuil.getType() == 'delai' %}
+                                                {{ seuil.getValeur() }} jours
+                                            {% elseif seuil.getType() == 'benevoles' %}
+                                                {{ seuil.getValeur() }} bénévoles
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ seuil.getDescription() }}</td>
+                                        <td>
+                                            <span class="badge {% if seuil.isActif() %}bg-success{% else %}bg-secondary{% endif %}">
+                                                {% if seuil.isActif() %}Actif{% else %}Inactif{% endif %}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="{{ path('alerte_supprimer', {'id': seuil.getId()}) }}" 
+                                               class="btn btn-sm btn-danger" 
+                                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce seuil ?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="5" class="text-center">Aucun seuil d'alerte configuré</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ path('alerte_ajouter') }}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Ajouter un seuil
+                        </a>
+                        <a href="{{ path('alerte_verifier') }}" class="btn btn-success">
+                            <i class="fas fa-check"></i> Vérifier les alertes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

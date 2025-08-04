@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - Malia Humanitaire{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .mission-vision {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 4rem 0;
+    }
+    .team-member {
+        text-align: center;
+        padding: 2rem;
+    }
+    .team-member img {
+        border-radius: 50%;
+        margin-bottom: 1rem;
+    }
+    .timeline-item {
+        padding: 2rem;
+        border-left: 3px solid #007bff;
+        margin-bottom: 2rem;
+    }
+    .timeline-item h3 {
+        color: #007bff;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">À propos de Malia Humanitaire</h1>
+    <section class="mb-5">
+        <h2>Notre but</h2>
+        <p>Le but fondamental de Malia Humanitaire est de contribuer à l'amélioration globale de la qualité de vie des Maliens en favorisant un développement durable, équitable et inclusif au Mali. Cela englobe l'objectif de réduire la pauvreté, d'accroître l'accès à l'éducation, à la santé, à l'eau potable, et de promouvoir le développement économique local tout en renforçant la cohésion communautaire. En fin de compte, le but ultime est d'aider les Maliens à bâtir un avenir meilleur pour leur nation en mettant en œuvre des initiatives qui répondent aux besoins essentiels et qui renforcent la résilience et la prospérité de leurs communautés.</p>
+    </section>
+    <section class="mb-5">
+        <h2>Qui sommes-nous ?</h2>
+        <p>Malia Humanitaire est une association humanitaire à but non lucratif, faites par des maliens et dédiée aux maliens. Notre mission est d'apporter un changement positif et durable dans la vie des communautés au Mali. À travers des projets variés, nous visons à améliorer et faciliter la vie aux populations les plus démunis. Ensemble, nous travaillons pour bâtir un Mali plus fort, plus résilient et plus prospère, en mettant l'accent sur l'autonomisation des habitants et le renforcement de la solidarité au sein de notre nation.</p>
+        <blockquote class="blockquote text-center mt-4">
+            <span>« SOLIDAIRES POUR UN PEUPLE, DÉTERMINÉS PAR UN BUT, UNIS DANS UNE FOI. »</span>
+        </blockquote>
+    </section>
+    <section class="mb-5">
+        <h2>Nos valeurs</h2>
+        <ul>
+            <li>Solidarité</li>
+            <li>Transparence</li>
+            <li>Respect</li>
+            <li>Innovation</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Notre équipe</h2>
+        <p>Découvrez les personnes engagées derrière Malia Humanitaire.</p>
+        <div class="row justify-content-center my-4">
+            {# Affichage de plusieurs photos d'équipe #}
+            <div class="col-12 d-flex flex-wrap justify-content-center gap-4">
+                {% set photosEquipe = [
+                    'nouvelle1.jpg',
+                    'nouvelle2.jpg',
+                    'nouvelle3.jpg',
+                    'nouvelle4.jpg',
+                    'nouvelle5.jpg'
+                ] %}
+                {% for photo in photosEquipe %}
+                    <img src="{{ asset('images/team/' ~ photo) }}" alt="Photo équipe Malia" class="img-fluid rounded shadow" style="max-width: 220px; max-height: 220px; object-fit: cover;">
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+
+    <!-- Équipe -->
+    {# Section supprimée à la demande de l'utilisateur #}
+
+    <!-- Historique -->
+    <section class="timeline-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Notre Histoire</h2>
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    <div class="timeline-item">
+                        <h3>2023</h3>
+                        <p>Création de l'association</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2023</h3>
+                        <p>Lancement des premiers projets</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2024</h3>
+                        <p>Plus de 500 bénéficiaires aidés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

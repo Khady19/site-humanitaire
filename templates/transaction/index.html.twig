@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Transactions</h1>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Montant</th>
+                        <th>État</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.id }}</td>
+                            <td>{{ transaction.montant }} €</td>
+                            <td>
+                                <span class="badge bg-{{ transaction.etat == 'validée' ? 'success' : transaction.etat == 'en_attente' ? 'warning' : 'danger' }}">
+                                    {{ transaction.etat }}
+                                </span>
+                            </td>
+                            <td>{{ transaction.dateTransaction|date('d/m/Y H:i') }}</td>
+                            <td>
+                                <a href="{{ path('app_transaction_state', {'id': transaction.id}) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-edit"></i> Modifier l'état
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center">Aucune transaction n'est enregistrée.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

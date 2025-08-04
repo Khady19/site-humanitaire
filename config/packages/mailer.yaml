@@ -1,0 +1,17 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        envelope:
+            sender: 'noreply@maliahumanitaire.org'
+
+when@dev:
+    framework:
+        mailer:
+            envelope:
+                sender: 'noreply@maliahumanitaire.org'
+
+# Configuration SMTP pour Gmail
+when@prod:
+    framework:
+        mailer:
+            dsn: 'smtp://smtp.gmail.com:587?encryption=tls&auth_mode=login&username=%env(MAILER_USERNAME)%&password=%env(MAILER_PASSWORD)%'

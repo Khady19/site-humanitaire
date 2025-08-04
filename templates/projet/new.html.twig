@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau projet - Malia Humanitaire{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .projet-bg {
+        background: linear-gradient(135deg, #e6f2ea 60%, #fff 100%);
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+    .projet-card {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        padding: 38px 32px 32px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .projet-card h1 {
+        color: #1a7f4f;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 2.1rem;
+    }
+    .projet-card .subtitle {
+        color: #555;
+        font-size: 1.08rem;
+        margin-bottom: 22px;
+        text-align: center;
+    }
+    .projet-card form {
+        width: 100%;
+    }
+    .projet-card .btn-projet {
+        background: #1a7f4f;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 0;
+        width: 100%;
+        font-size: 1.15rem;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: background 0.2s;
+    }
+    .projet-card .btn-projet:hover {
+        background: #145c38;
+    }
+    .projet-card .back-link {
+        margin-top: 18px;
+        color: #1a7f4f;
+        text-decoration: underline;
+        font-size: 1.02rem;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="projet-bg">
+    <div class="projet-card">
+        <h1>Créer un nouveau projet</h1>
+        <div class="subtitle">Ajoutez un projet à soutenir pour Malia Humanitaire</div>
+        {{ include('projet/_form.html.twig') }}
+        <a href="{{ path('app_projet_index') }}" class="back-link">&larr; Retour à la liste</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'benevole/base.html.twig' %}
+
+{% block title %}Espace Bénévole - Malia Humanitaire{% endblock %}
+
+{% block benevole_content %}
+<div class="container py-5">
+    <h2 class="mb-4">Bienvenue dans votre espace bénévole, {{ user.prenom|default(user.username) }} !</h2>
+    <p class="lead">Merci de vous engager auprès de Malia Humanitaire. Depuis cet espace, vous pourrez :</p>
+    <ul>
+        <li>Consulter vos missions et actions</li>
+        <li>Mettre à jour vos informations</li>
+        <li>Suivre l'actualité de l'association</li>
+        <li>Contacter l'équipe</li>
+    </ul>
+    <p class="mt-4">D'autres fonctionnalités arriveront prochainement.</p>
+</div>
+{% endblock %} 

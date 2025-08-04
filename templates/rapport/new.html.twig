@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Rapport{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-file-alt me-2"></i>Nouveau Rapport</h2>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.projet, 'Projet associé', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            {{ form_widget(form.projet, {'attr': {'class': 'form-select'}}) }}
+                            {{ form_errors(form.projet) }}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.date, 'Date du rapport', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.date) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.contenu, 'Contenu du rapport', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                        {{ form_widget(form.contenu, {'attr': {'class': 'form-control', 'placeholder': 'Décrivez le contenu de votre rapport...'}}) }}
+                        {{ form_errors(form.contenu) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.pourcentageAvancement, 'Pourcentage d\'avancement (%)', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                        {{ form_widget(form.pourcentageAvancement, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 75'}}) }}
+                        {{ form_errors(form.pourcentageAvancement) }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.photo, 'Photo (optionnel)', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            {{ form_widget(form.photo, {'attr': {'class': 'form-control'}}) }}
+                            <small class="form-text text-muted">Formats acceptés : JPG, PNG, GIF (max 1MB)</small>
+                            {{ form_errors(form.photo) }}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.fichierPdf, 'Rapport PDF (optionnel)', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            {{ form_widget(form.fichierPdf, {'attr': {'class': 'form-control'}}) }}
+                            <small class="form-text text-muted">Format PDF uniquement (max 10MB)</small>
+                            {{ form_errors(form.fichierPdf) }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('rapport_index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Créer le rapport
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

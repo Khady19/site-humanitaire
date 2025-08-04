@@ -1,0 +1,32 @@
+<h1>Liste des utilisateurs</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for utilisateur in utilisateurs %}
+            <tr>
+                <td>{{ utilisateur.id }}</td>
+                <td>{{ utilisateur.nom }}</td>
+                <td>{{ utilisateur.email }}</td>
+                <td>{{ utilisateur.roles|join(', ') }}</td>
+                <td>
+                    <a href="{{ path('app_utilisateur_modifier', {id: utilisateur.id}) }}">Modifier</a>
+                    <form method="post" action="{{ path('app_utilisateur_supprimer', {id: utilisateur.id}) }}" style="display:inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_utilisateur_creer') }}">Créer un utilisateur</a>

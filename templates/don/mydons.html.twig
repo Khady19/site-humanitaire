@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes dons{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">Mes dons</h1>
+    <div class="mb-3 text-end">
+        <a href="{{ path('app_don_new') }}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Ajouter un don
+        </a>
+    </div>
+    {% if dons is empty %}
+        <div class="alert alert-info">Vous n'avez effectué aucun don pour le moment.</div>
+    {% else %}
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Type</th>
+                    <th>Projet</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for don in dons %}
+                    <tr>
+                        <td>{{ don.date is defined and don.date ? don.date|date('d/m/Y H:i') : '' }}</td>
+                        <td>{{ don.montant }} FCFA</td>
+                        <td>{{ don.typeDon is defined and don.typeDon ? don.typeDon.libelle : '' }}</td>
+                        <td>{{ don.projet is defined and don.projet ? don.projet.nom : '' }}</td>
+                        <td>{{ don.description }}</td>
+                        <td>
+                            <a href="{{ path('app_don_edit', {'id': don.id}) }}" class="btn btn-sm btn-warning me-2">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <form action="{{ path('app_don_delete', {'id': don.id}) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce don ?')">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </button>
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ don.id) }}">
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %} 

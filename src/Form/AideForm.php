@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Aide;
+use App\Entity\Campagne;
+use App\Entity\Projet;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class AideForm extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('type')
+            ->add('description')
+            ->add('montant')
+            ->add('quantite')
+            ->add('source')
+            ->add('date')
+            ->add('projet', EntityType::class, [
+                'class' => Projet::class,
+                'choice_label' => 'id',
+            ])
+            ->add('campagne', EntityType::class, [
+                'class' => Campagne::class,
+                'choice_label' => 'id',
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Aide::class,
+        ]);
+    }
+}

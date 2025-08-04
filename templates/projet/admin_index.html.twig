@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des projets{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">Gestion des projets</h1>
+    <div class="mb-3 text-end">
+        <a href="#" class="btn btn-success disabled" style="color:#222 !important;"><i class="fas fa-plus"></i> Ajouter un projet</a>
+    </div>
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Nom</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for projet in projets %}
+                <tr>
+                    <td>{{ projet.nom }}</td>
+                    <td>{{ projet.dateDebut ? projet.dateDebut|date('d/m/Y') : '' }}</td>
+                    <td>{{ projet.dateFin ? projet.dateFin|date('d/m/Y') : '' }}</td>
+                    <td>{{ projet.statut }}</td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-warning me-2 disabled" style="color:#222 !important;"><i class="fas fa-edit"></i> Modifier</a>
+                        <a href="#" class="btn btn-sm btn-danger disabled"><i class="fas fa-trash"></i> Supprimer</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} 

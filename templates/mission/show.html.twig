@@ -1,0 +1,44 @@
+{% extends 'mission/base.html.twig' %}
+
+{% block mission_content %}
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-eye"></i> Détails de la mission</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h4>{{ mission.titre }}</h4>
+                    <p class="mission-date">
+                        <i class="fas fa-calendar"></i> {{ mission.date|date('d/m/Y') }}
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge mission-badge bg-primary">
+                            {% if mission.projet is not null %}{{ mission.projet.nom }}{% endif %}
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <h5>Description</h5>
+                        <p>{{ mission.description }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex flex-column gap-2">
+                        <a href="{{ path('app_mission_index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Retour à la liste
+                        </a>
+                        <a href="{{ path('app_mission_edit', {'id': mission.id}) }}" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                        <form action="{{ path('app_mission_delete', {'id': mission.id}) }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette mission ?')">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ mission.id) }}">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

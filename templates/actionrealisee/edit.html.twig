@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier action réalisée{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier action réalisée</h1>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary mt-3">Mettre à jour</button>
+        <a href="{{ path('actionrealisee_index') }}" class="btn btn-link">Annuler</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %} 

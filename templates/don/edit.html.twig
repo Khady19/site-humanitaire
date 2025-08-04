@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Don{% endblock %}
+
+{% block body %}
+    <h1>Modifier le don</h1>
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form_label(form.date) }}
+                        {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.date) }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form_label(form.montant) }}
+                        {{ form_widget(form.montant, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.montant) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.typeDon) }}
+                {{ form_widget(form.typeDon, {'attr': {'class': 'form-select'}}) }}
+                {{ form_errors(form.typeDon) }}
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.projet) }}
+                {{ form_widget(form.projet, {'attr': {'class': 'form-select'}}) }}
+                {{ form_errors(form.projet) }}
+            </div>
+
+            <div id="description-container" style="display: {{ form.description.vars.required ? 'block' : 'none' }};">
+                <div class="mb-3">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{{ path('app_don_index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+                <div>
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="fas fa-save"></i> Modifier le don
+                    </button>
+                    <form action="{{ path('app_don_delete', {'id': don.id}) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce don ?')">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ don.id) }}">
+                    </form>
+                </div>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const relationsSelect = document.querySelector('select[name$="[relations]"]');
+            const descriptionContainer = document.getElementById('description-container');
+
+            // Afficher/masquer le champ description selon le type de don
+            relationsSelect.addEventListener('change', function() {
+                const selectedValue = this.value;
+                descriptionContainer.style.display = selectedValue === '{{ app.request.getLocale() == 'fr' ? 'Matériel' : 'Material' }}' ? 'block' : 'none';
+            });
+        });
+    </script>
+{% endblock %}

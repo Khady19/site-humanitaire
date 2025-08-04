@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Merci pour votre don !{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-center">
+    <h1 class="mb-4 text-success"><i class="fas fa-heart"></i> Merci pour votre don !</h1>
+    <p class="lead">Votre générosité contribue à changer des vies.<br>Nous vous remercions chaleureusement pour votre soutien à nos actions humanitaires.</p>
+    <a href="{{ path('app_home') }}" class="btn btn-primary mt-4">Retour à l'accueil</a>
+</div>
+{% endblock %} 

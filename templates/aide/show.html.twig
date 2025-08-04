@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Aide{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Détail de l'aide</h1>
+
+    <table class="table table-bordered w-auto">
+        <tbody>
+            <tr>
+                <th>Type</th>
+                <td>{{ aide.type }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ aide.description }}</td>
+            </tr>
+            <tr>
+                <th>Montant</th>
+                <td>{{ aide.montant }}</td>
+            </tr>
+            <tr>
+                <th>Quantité</th>
+                <td>{{ aide.quantite }}</td>
+            </tr>
+            <tr>
+                <th>Source</th>
+                <td>{{ aide.source }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ aide.date ? aide.date|date('d/m/Y') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_aide_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_aide_edit', {'id': aide.id}) }}" class="btn btn-warning mt-3">Éditer</a>
+        {{ include('aide/_delete_form.html.twig', {aide: aide}) }}
+    {% endif %}
+{% endblock %}

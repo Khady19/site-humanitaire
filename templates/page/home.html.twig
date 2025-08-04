@@ -1,0 +1,295 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Malia Humanitaire{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .hero-custom {
+        background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('{{ asset('images/association-bg.jpg') }}') center/cover no-repeat;
+        color: #fff;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 1rem 2rem 1rem;
+        border-radius: 0 0 40px 40px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .hero-custom h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        color: #ffd600;
+    }
+    .hero-custom p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: #f5f5f5;
+    }
+    .hero-custom .btn {
+        font-size: 1.2rem;
+        margin: 0 0.5rem;
+        padding: 0.75rem 2rem;
+        border-radius: 30px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .section-title {
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: #ffd600;
+        margin-bottom: 2.5rem;
+        text-align: center;
+    }
+    .card-custom {
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        transition: transform 0.2s, box-shadow 0.2s;
+        background: #181818;
+        color: #f5f5f5;
+    }
+    .card-custom:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 8px 32px rgba(255,214,0,0.10);
+    }
+    .card-img-top {
+        border-radius: 18px 18px 0 0;
+        height: 180px;
+        object-fit: cover;
+    }
+    .stat-custom {
+        background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        color: #ffd600;
+        border-radius: 18px;
+        padding: 2rem 1rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 24px rgba(255,214,0,0.10);
+    }
+    .stat-custom i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #ffd600;
+    }
+    .stat-custom h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #fff;
+    }
+    .cta-section {
+        background: linear-gradient(90deg, #232526 0%, #ffd600 100%);
+        color: #111;
+        border-radius: 18px;
+        padding: 3rem 1rem;
+        margin: 3rem 0;
+        text-align: center;
+        box-shadow: 0 4px 24px rgba(255,193,7,0.10);
+    }
+    .cta-section .btn {
+        font-size: 1.2rem;
+        margin: 0.5rem 1rem;
+        border-radius: 30px;
+    }
+    .btn-primary, .btn-primary:focus {
+        background: #ffd600;
+        color: #111;
+        border: none;
+    }
+    .btn-primary:hover {
+        background: #fff200;
+        color: #111;
+    }
+    .btn-outline-primary {
+        border-color: #ffd600;
+        color: #ffd600;
+    }
+    .btn-outline-primary:hover {
+        background: #ffd600;
+        color: #111;
+    }
+    .btn-outline-light {
+        border-color: #ffd600;
+        color: #ffd600;
+    }
+    .btn-outline-light:hover {
+        background: #ffd600;
+        color: #111;
+    }
+    .btn-outline-dark {
+        border-color: #fff;
+        color: #fff;
+    }
+    .btn-outline-dark:hover {
+        background: #fff;
+        color: #111;
+    }
+    .hero-custom .btn.btn-white {
+        background: #fff;
+        color: #111;
+        border: none;
+    }
+    .hero-custom .btn.btn-white:hover {
+        background: #ffd600;
+        color: #111;
+    }
+    @media (max-width: 768px) {
+        .hero-custom h1 { font-size: 2rem; }
+        .section-title { font-size: 1.5rem; }
+        .card-img-top { height: 120px; }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- HERO -->
+<section class="hero-custom mb-5">
+    <div class="container">
+        <h1>Ensemble, changeons des vies</h1>
+        <p>Agissez avec nous pour soutenir les communautés vulnérables et bâtir un avenir meilleur.</p>
+        <a href="{{ path('app_don_new') }}" class="btn btn-white btn-lg"><i class="fas fa-heart"></i> Faire un don</a>
+        <a href="{{ path('app_benevole_new') }}" class="btn btn-white btn-lg"><i class="fas fa-hands-helping"></i> Devenir bénévole</a>
+    </div>
+</section>
+
+<!-- STATISTIQUES -->
+<section class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-custom">
+                <i class="fas fa-users"></i>
+                <h3>+100</h3>
+                <p>Bénévoles actifs</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-custom">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>+50K€</h3>
+                <p>Dons collectés</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-custom">
+                <i class="fas fa-project-diagram"></i>
+                <h3>25</h3>
+                <p>Projets en cours</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-custom">
+                <i class="fas fa-globe-africa"></i>
+                <h3>8</h3>
+                <p>Pays impactés</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJETS EN COURS -->
+<section class="container mb-5">
+    <h2 class="section-title">Nos projets</h2>
+    <div class="row">
+        {% for projet in projetsEnCours %}
+            <div class="col-md-4 mb-4">
+                <div class="card card-custom h-100">
+                    {% if projet.images|length > 0 %}
+                        <img src="{{ asset('uploads/projets/' ~ projet.images[0].fichier) }}" class="card-img-top" alt="{{ projet.images[0].nom }}">
+                    {% else %}
+                        <img src="{{ asset('images/' ~ projet.categorie.nom|lower ~ '.jpg') }}" class="card-img-top" alt="{{ projet.nom }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ projet.nom }}</h5>
+                        <p class="card-text">{{ projet.description|slice(0, 120) }}...</p>
+                        <a href="{{ path('app_projet_show', {'id': projet.id}) }}" class="btn btn-outline-primary mt-2">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Aucun projet en cours pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CAMPAGNES -->
+<section class="container mb-5">
+    <h2 class="section-title">Nos campagnes</h2>
+    <div class="row">
+        {% for campagne in prochainesCampagnes %}
+            <div class="col-md-4 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ campagne.nom }}</h5>
+                        <p class="card-text">{{ campagne.description|slice(0, 120) }}...</p>
+                        <a href="{{ path('campagnes_show', {'id': campagne.id}) }}" class="btn btn-outline-primary mt-2">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Aucune campagne à venir.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- MISSIONS RECENTES -->
+<section class="container mb-5">
+    <h2 class="section-title">Nos missions récentes</h2>
+    <div class="row">
+        {% for mission in missionsRecentes %}
+            <div class="col-md-4 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ mission.titre }}</h5>
+                        <p class="card-text">{{ mission.description|slice(0, 120) }}...</p>
+                        <a href="{{ path('app_mission_show', {'id': mission.id}) }}" class="btn btn-outline-primary mt-2">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Aucune mission récente.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ACTIONS REALISEES -->
+<section class="container mb-5">
+    <h2 class="section-title">Actions réalisées</h2>
+    <div class="row">
+        {% for action in actionsRealisees %}
+            <div class="col-md-4 mb-4">
+                <div class="card card-custom h-100">
+                    {% if action.photos and action.photos[0] is defined %}
+                        <img src="{{ asset('uploads/images/' ~ action.photos[0]) }}" class="card-img-top" alt="Photo action réalisée">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ action.type|capitalize }} à {{ action.lieu }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ action.date|date('d/m/Y') }}</h6>
+                        <p class="card-text">{{ action.description|slice(0, 120) }}...</p>
+                        <p class="card-text"><strong>Bénéficiaires :</strong> {{ action.beneficiaires|slice(0, 60) }}...</p>
+                        {% if action.temoignages %}
+                            <div class="alert alert-info p-2 mt-2">{{ action.temoignages|slice(0, 80) }}...</div>
+                        {% endif %}
+                        <a href="{{ path('actionrealisee_show', {'id': action.id}) }}" class="btn btn-outline-primary mt-2">Voir le détail</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Aucune action réalisée pour le moment.</p>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-3">
+        <a href="{{ path('actionrealisee_index') }}" class="btn btn-outline-primary">Voir toutes les actions réalisées</a>
+    </div>
+</section>
+
+<!-- APPEL A L'ACTION -->
+<section class="cta-section">
+    <h2>Rejoignez notre communauté solidaire</h2>
+    <p class="mb-4">Chaque geste compte pour bâtir un monde plus juste. Faites un don ou engagez-vous à nos côtés !</p>
+    <a href="{{ path('app_don_new') }}" class="btn btn-primary btn-lg"><i class="fas fa-heart"></i> Faire un don</a>
+    <a href="{{ path('app_benevole_new') }}" class="btn btn-outline-dark btn-lg"><i class="fas fa-hands-helping"></i> Devenir bénévole</a>
+</section>
+
+
+{% endblock %}

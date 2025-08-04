@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Mon profil</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Informations personnelles</h4>
+                            <p><strong>Nom:</strong> {{ utilisateur.nom }}</p>
+                            <p><strong>Prénom:</strong> {{ utilisateur.prenom }}</p>
+                            <p><strong>Email:</strong> {{ utilisateur.email }}</p>
+                            <p><strong>Adresse:</strong> {{ utilisateur.adresse }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Rôles</h4>
+                            <ul class="list-group">
+                                {% for role in utilisateur.roles %}
+                                    <li class="list-group-item">
+                                        <span class="badge bg-primary">{{ role }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{{ path('app_utilisateur_profil_modifier') }}" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Modifier mon profil
+                        </a>
+                        {% if not utilisateur.isDonateur() %}
+                            <form method="post" action="{{ path('app_utilisateur_devenir_donateur') }}" style="display:inline;">
+                                <button class="btn btn-outline-primary ms-2" type="submit">Devenir donateur</button>
+                            </form>
+                        {% endif %}
+                        {% if not utilisateur.isBenevole() %}
+                            <form method="post" action="{{ path('app_utilisateur_devenir_benevole') }}" style="display:inline;">
+                                <button class="btn btn-outline-warning ms-2" type="submit">Devenir bénévole</button>
+                            </form>
+                        {% endif %}
+                        {% if not utilisateur.isPartenaire() %}
+                            <form method="post" action="{{ path('app_utilisateur_devenir_partenaire') }}" style="display:inline;">
+                                <button class="btn btn-outline-success ms-2" type="submit">Devenir partenaire</button>
+                            </form>
+                        {% endif %}
+                        {% if not utilisateur.isChefProjet() %}
+                            <form method="post" action="{{ path('app_utilisateur_devenir_chef_projet') }}" style="display:inline;">
+                                <button class="btn btn-outline-info ms-2" type="submit">Devenir chef de projet</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

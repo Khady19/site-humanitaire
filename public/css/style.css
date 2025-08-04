@@ -1,0 +1,386 @@
+:root {
+    --primary-color: #000000;  /* Noir */
+    --secondary-color: #008000;  /* Vert */
+    --accent-color: #FFD700;    /* Jaune */
+    --warning-color: #FF0000;   /* Rouge */
+}
+
+/* Body */
+body {
+    background-color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/images/backgrounds/hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-section .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.hero-section .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Section 'Nos actions changent des vies' */
+.actions-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/images/backgrounds/actions-background.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 100px 0;
+}
+
+/* Projets Section */
+.projects-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/images/backgrounds/projets-background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+}
+
+.projects-section .card {
+    margin-bottom: 30px;
+}
+
+.projects-section .card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.projects-section .card-img-top:hover {
+    transform: scale(1.05);
+}
+
+.projects-section .card-body {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    backdrop-filter: blur(10px);
+}
+
+/* Campagnes Section */
+.campaigns-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/images/backgrounds/campagnes-background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+}
+
+.campaigns-section .card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+}
+
+/* Missions Section */
+.missions-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/images/backgrounds/missions-background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+}
+
+.missions-section .card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+}
+
+.actions-section h2 {
+    color: var(--accent-color);
+    margin-bottom: 40px;
+}
+
+.actions-section .card {
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+}
+
+.actions-section .card-title {
+    color: var(--accent-color);
+}
+
+.actions-section .card-text {
+    color: #ffffff;
+}
+
+.actions-section .btn {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.actions-section .btn:hover {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* Header */
+.header-section .navbar {
+    background-color: var(--primary-color) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+.header-section .navbar-brand {
+    color: #ffffff !important;
+}
+
+.header-section .navbar-brand i {
+    color: #ffffff !important;
+}
+
+/* Logo */
+.logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1.2);
+    margin-top: -5px;
+}
+
+/* Logo sur header noir */
+.header-section .logo {
+    filter: brightness(1.2);
+}
+
+/* Texte du header */
+.navbar-brand {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Navigation links */
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-size: 1rem;
+    padding: 0.3rem 0.8rem;
+    margin: 0 0.3rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--accent-color) !important;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.header-section.scrolled {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+.header-section.scrolled .navbar-brand {
+    color: #ffffff !important;
+}
+
+.header-section.scrolled .navbar-brand i {
+    color: #ffffff !important;
+}
+
+/* Navigation links */
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Remplacer les boutons bleus Bootstrap */
+.btn-primary {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.btn-outline-primary {
+    color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* Tables */
+.table th {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+}
+
+.table td {
+    color: var(--primary-color);
+}
+
+/* Badges */
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 20px;
+}
+
+.badge-success {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+.badge-danger {
+    background-color: var(--warning-color);
+    color: var(--primary-color);
+}
+
+/* Links */
+a {
+    color: var(--secondary-color);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Form elements */
+.form-control:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 128, 0, 0.25);
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #f8f9fa;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+/* Footer */
+.footer-section {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+}
+
+.footer-section a {
+    color: var(--accent-color);
+}
+
+.footer-section a:hover {
+    color: var(--secondary-color);
+}
+
+/* Scroll to top button */
+#scrollToTop {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    border: none;
+}
+
+#scrollToTop:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}

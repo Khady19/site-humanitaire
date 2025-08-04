@@ -1,0 +1,162 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord - Maliahumanitaire{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-primary">Tableau de Bord</h2>
+                <p class="lead">Vue d'ensemble de l'activité de l'association</p>
+            </div>
+        </div>
+
+        <!-- Statistiques générales -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Projets</h5>
+                        <p class="card-text display-4">{{ stats.projets.total }}</p>
+                        <p class="card-text">
+                            <small class="text-white-50">
+                                <i class="fas fa-chart-line"></i> En cours: {{ stats.projets.en_cours }}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Campagnes</h5>
+                        <p class="card-text display-4">{{ stats.campagnes.total }}</p>
+                        <p class="card-text">
+                            <small class="text-white-50">
+                                <i class="fas fa-flag"></i> Actives: {{ stats.campagnes.actives }}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Bénévoles</h5>
+                        <p class="card-text display-4">{{ stats.benevoles.total }}</p>
+                        <p class="card-text">
+                            <small class="text-white-50">
+                                <i class="fas fa-users"></i> Actifs: {{ stats.benevoles.actifs }}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Dons</h5>
+                        <p class="card-text display-4">{{ stats.dons.total }}</p>
+                        <p class="card-text">
+                            <small class="text-white-50">
+                                <i class="fas fa-euro-sign"></i> Montant: {{ stats.dons.montant_total|number_format(2, ',', ' ') }} €
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphiques -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Répartition des projets</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="projetsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Évolution des dons</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="donsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Graphique des projets
+        const projetsCtx = document.getElementById('projetsChart').getContext('2d');
+        new Chart(projetsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['En cours', 'Terminés', 'Total'],
+                datasets: [{
+                    data: [
+                        {{ stats.projets.en_cours }},
+                        {{ stats.projets.termine }},
+                        {{ stats.projets.total }}
+                    ],
+                    backgroundColor: [
+                        'rgb(54, 162, 235)',
+                        'rgb(75, 192, 192)',
+                        'rgb(255, 99, 132)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'État des projets'
+                    }
+                }
+            }
+        });
+
+        // Graphique des dons
+        const donsCtx = document.getElementById('donsChart').getContext('2d');
+        new Chart(donsCtx, {
+            type: 'line',
+            data: {
+                labels: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'],
+                datasets: [{
+                    label: 'Montant des dons (€)',
+                    data: [12000, 19000, 15000, 21000, 18000, 22000, 25000],
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Évolution des dons mensuels'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+{% endblock %}

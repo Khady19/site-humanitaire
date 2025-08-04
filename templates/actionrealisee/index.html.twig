@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% block title %}Actions réalisées{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <h1>Actions réalisées</h1>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('actionrealisee_new') }}" class="btn btn-primary mb-3">Ajouter une action</a>
+    {% endif %}
+    <div class="row">
+        {% for action in actions %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if action.photos and action.photos[0] is defined %}
+                        <img src="{{ asset('uploads/images/' ~ action.photos[0]) }}" class="card-img-top" alt="Photo action réalisée">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ action.type|capitalize }} à {{ action.lieu }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ action.date|date('d/m/Y') }}</h6>
+                        <p class="card-text">{{ action.description|u.truncate(120, '...') }}</p>
+                        <a href="{{ path('actionrealisee_show', {'id': action.id}) }}" class="btn btn-outline-primary btn-sm">Voir le détail</a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('actionrealisee_edit', {'id': action.id}) }}" class="btn btn-outline-secondary btn-sm">Modifier</a>
+                            <form method="post" action="{{ path('actionrealisee_delete', {'id': action.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette action ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ action.id) }}">
+                                <button class="btn btn-outline-danger btn-sm">Supprimer</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p>Aucune action réalisée pour le moment.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

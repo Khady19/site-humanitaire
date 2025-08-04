@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Actualités - Malia Humanitaire{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .blog-card {
+        transition: transform 0.3s ease;
+    }
+    .blog-card:hover {
+        transform: translateY(-5px);
+    }
+    .blog-card img {
+        height: 300px;
+        object-fit: cover;
+    }
+    .blog-sidebar {
+        padding: 2rem;
+    }
+    .blog-sidebar h3 {
+        color: #007bff;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- 1. Messages du président ou de l'équipe -->
+    <section class="mb-5">
+        <h2 class="mb-4">Messages de l'équipe</h2>
+        <div class="row">
+            {% for message in messagesEquipe %}
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ message.titre }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ message.date|date('d/m/Y') }}</h6>
+                            <p class="card-text">{{ message.contenu }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucun message pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 2. Appels à dons -->
+    <section class="mb-5">
+        <h2 class="mb-4">Appels à dons</h2>
+        <div class="row">
+            {% for campagne in campagnes %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        {% if campagne.image %}
+                            <img src="{{ asset('uploads/images/' ~ campagne.image) }}" class="card-img-top" alt="Image campagne">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ campagne.nom }}</h5>
+                            <p class="card-text">{{ campagne.description }}</p>
+                            <a href="{{ path('app_don_new') }}" class="btn btn-primary">Faire un don</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucun appel à don en cours.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 3. Événements à venir -->
+    <section class="mb-5">
+        <h2 class="mb-4">Événements à venir</h2>
+        <div class="row">
+            {% for evenement in evenements %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ evenement.nom }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ evenement.date|date('d/m/Y') }}</h6>
+                            <p class="card-text">{{ evenement.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucun événement à venir.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 4. Rapports & bilans -->
+    <section class="mb-5">
+        <h2 class="mb-4">Rapports & bilans</h2>
+        <div class="row">
+            {% for rapport in rapports %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ rapport.titre ?? rapport.projet.nom ?? 'Rapport' }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ rapport.date|date('d/m/Y') }}</h6>
+                            <p class="card-text">{{ rapport.description ?? rapport.contenu|u.truncate(120, '...') }}</p>
+                            {% if rapport.fichierPdf %}
+                                <a href="{{ asset('uploads/rapports/' ~ rapport.fichierPdf) }}" class="btn btn-outline-primary" target="_blank">Télécharger le PDF</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Aucun rapport pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 5. Footer enrichi du blog -->
+    <footer class="mt-5 pt-4 border-top">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Catégories</h5>
+                <ul class="list-unstyled">
+                    <li>Vie associative</li>
+                    <li>Santé</li>
+                    <li>Éducation</li>
+                    <li>Urgence</li>
+                    <li>Partenariats</li>
+                    <li>Appels à dons</li>
+                </ul>
+            </div>
+            <div class="col-md-8">
+                <h5>Newsletter</h5>
+                <form class="row g-2">
+                    <div class="col-8">
+                        <input type="email" class="form-control" placeholder="Votre email">
+                    </div>
+                    <div class="col-4">
+                        <button class="btn btn-primary w-100" type="submit">S'abonner</button>
+                    </div>
+                </form>
+                <small class="text-muted d-block mt-2">Recevez chaque mois un résumé de nos actions et projets en cours.</small>
+            </div>
+        </div>
+    </footer>
+</div>
+{% endblock %}

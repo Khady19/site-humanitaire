@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvelle action réalisée{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <h1>Nouvelle action réalisée</h1>
+    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success mt-3">Enregistrer</button>
+        <a href="{{ path('actionrealisee_index') }}" class="btn btn-link">Annuler</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %} 
