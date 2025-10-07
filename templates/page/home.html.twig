@@ -232,26 +232,6 @@
     </div>
 </section>
 
-<!-- MISSIONS RECENTES -->
-<section class="container mb-5">
-    <h2 class="section-title">Nos missions récentes</h2>
-    <div class="row">
-        {% for mission in missionsRecentes %}
-            <div class="col-md-4 mb-4">
-                <div class="card card-custom h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ mission.titre }}</h5>
-                        <p class="card-text">{{ mission.description|slice(0, 120) }}...</p>
-                        <a href="{{ path('app_mission_show', {'id': mission.id}) }}" class="btn btn-outline-primary mt-2">En savoir plus</a>
-                    </div>
-                </div>
-            </div>
-        {% else %}
-            <p class="text-center">Aucune mission récente.</p>
-        {% endfor %}
-    </div>
-</section>
-
 <!-- ACTIONS REALISEES -->
 <section class="container mb-5">
     <h2 class="section-title">Actions réalisées</h2>
@@ -263,10 +243,16 @@
                         <img src="{{ asset('uploads/images/' ~ action.photos[0]) }}" class="card-img-top" alt="Photo action réalisée">
                     {% endif %}
                     <div class="card-body">
-                        <h5 class="card-title">{{ action.type|capitalize }} à {{ action.lieu }}</h5>
-                        <h6 class="card-subtitle mb-2 text-muted">{{ action.date|date('d/m/Y') }}</h6>
-                        <p class="card-text">{{ action.description|slice(0, 120) }}...</p>
-                        <p class="card-text"><strong>Bénéficiaires :</strong> {{ action.beneficiaires|slice(0, 60) }}...</p>
+                        <h5 class="card-title">{{ action.titre }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ action.dateDebut|date('d/m/Y') }}
+                            {% if action.dateFin %} - {{ action.dateFin|date('d/m/Y') }}{% endif %}
+                        </h6>
+                        <p class="mb-1"><small><i class="fas fa-map-marker-alt"></i> {{ action.lieu }}</small></p>
+                        <span class="badge bg-{{ action.statut == 'realisee' ? 'success' : (action.statut == 'en_cours' ? 'warning' : 'info') }} mb-2">
+                            {{ action.libelleStatut }}
+                        </span>
+                        <p class="card-text">{{ action.contexte|slice(0, 120) }}...</p>
                         {% if action.temoignages %}
                             <div class="alert alert-info p-2 mt-2">{{ action.temoignages|slice(0, 80) }}...</div>
                         {% endif %}

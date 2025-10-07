@@ -31,7 +31,7 @@ class PageController extends AbstractController
         $missionsRecentes = $missionRepository->findBy([], ['date' => 'DESC'], 3);
 
         // Récupérer les actions réalisées récentes (3 dernières)
-        $actionsRealisees = $actionRealiseeRepository->findBy([], ['date' => 'DESC'], 3);
+        $actionsRealisees = $actionRealiseeRepository->findBy([], ['dateDebut' => 'DESC'], 3);
 
         // Récupérer les 3 derniers rapports
         $rapports = $rapportRepository->findBy([], ['date' => 'DESC'], 3);

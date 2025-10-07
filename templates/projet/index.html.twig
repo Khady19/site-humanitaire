@@ -3,33 +3,56 @@
 {% block title %}Projets - Malia Humanitaire{% endblock %}
 
 {% block body %}
-    <div class="container py-5">
-        <h1 class="mb-4">Nos projets</h1>
-        {% if is_granted('ROLE_ADMIN') %}
-            <a href="{{ path('projet_new') }}" class="btn btn-success text-dark">Ajouter un projet</a>
-        {% endif %}
-        <div class="row">
-            {% for projet in projets %}
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <img src="{{ asset('images/' ~ projet.categorie.nom|lower ~ '.jpg') }}" class="card-img-top" alt="Image du projet {{ projet.nom }}">
-                        <div class="card-body">
-                            <h3 class="card-title">{{ projet.nom }}</h3>
-                            <p class="card-text">{{ projet.description|slice(0, 120) }}...</p>
-                            <a href="{{ path('app_projet_show', {'id': projet.id}) }}" class="btn btn-primary text-white" style="color:#fff !important;">Voir le projet</a>
-                            {% if is_granted('ROLE_ADMIN') %}
-                                <a href="{{ path('projet_edit', {'id': projet.id}) }}" class="btn btn-warning text-dark ms-2">Modifier</a>
-                                <form method="post" action="{{ path('projet_delete', {'id': projet.id}) }}" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer ce projet ?');">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ projet.id) }}">
-                                    <button class="btn btn-danger ms-2">Supprimer</button>
-                                </form>
-                            {% endif %}
-                        </div>
+<div class="container py-5">
+    <h1 class="mb-4 text-center">Nos projets</h1>
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <div class="text-center mb-4">
+            <a href="{{ path('projet_new') }}" class="btn btn-success">➕ Ajouter un projet</a>
+        </div>
+    {% endif %}
+
+    <div class="row">
+        {% for projet in projets %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    
+                    {# ✅ On affiche l’image du projet depuis /uploads/projets/ #}
+                    {% if projet.images is defined and projet.images|length > 0 %}
+                        <img 
+                            src="{{ asset('uploads/projets/' ~ projet.images[0].fichier) }}" 
+                            class="card-img-top" 
+                            alt="{{ projet.nom }}"
+                            style="height: 220px; object-fit: cover;"
+                            onerror="this.onerror=null; this.src='{{ asset('images/default-projet.jpg') }}';">
+                    {% else %}
+                        {# ✅ Image par défaut si aucune image liée #}
+                        <img 
+                            src="{{ asset('images/default-projet.jpg') }}" 
+                            class="card-img-top" 
+                            alt="Image par défaut"
+                            style="height: 220px; object-fit: cover;">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ projet.nom }}</h5>
+                        <p class="card-text">{{ projet.description|slice(0, 120) ~ '...' }}</p>
+
+                        <a href="{{ path('app_projet_show', {'id': projet.id}) }}" class="btn btn-primary">Voir le projet</a>
+
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('projet_edit', {'id': projet.id}) }}" class="btn btn-warning text-dark ms-2">Modifier</a>
+                            <form method="post" action="{{ path('projet_delete', {'id': projet.id}) }}" class="d-inline" onsubmit="return confirm('Voulez-vous vraiment supprimer ce projet ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ projet.id) }}">
+                                <button class="btn btn-danger ms-2">Supprimer</button>
+                            </form>
+                        {% endif %}
                     </div>
                 </div>
-            {% else %}
-                <p>Aucun projet pour le moment.</p>
-            {% endfor %}
-        </div>
+            </div>
+        {% else %}
+            <p class="text-center text-muted">Aucun projet pour le moment.</p>
+        {% endfor %}
     </div>
+</div>
 {% endblock %}

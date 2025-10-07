@@ -14,9 +14,16 @@
                         <img src="{{ asset('uploads/images/' ~ action.photos[0]) }}" class="card-img-top" alt="Photo action réalisée">
                     {% endif %}
                     <div class="card-body">
-                        <h5 class="card-title">{{ action.type|capitalize }} à {{ action.lieu }}</h5>
-                        <h6 class="card-subtitle mb-2 text-muted">{{ action.date|date('d/m/Y') }}</h6>
-                        <p class="card-text">{{ action.description|u.truncate(120, '...') }}</p>
+                        <h5 class="card-title">{{ action.titre }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ action.dateDebut|date('d/m/Y') }}
+                            {% if action.dateFin %} - {{ action.dateFin|date('d/m/Y') }}{% endif %}
+                        </h6>
+                        <p class="mb-1"><small><i class="fas fa-map-marker-alt"></i> {{ action.lieu }}</small></p>
+                        <span class="badge bg-{{ action.statut == 'realisee' ? 'success' : (action.statut == 'en_cours' ? 'warning' : 'info') }} mb-2">
+                            {{ action.libelleStatut }}
+                        </span>
+                        <p class="card-text">{{ action.contexte|u.truncate(120, '...') }}</p>
                         <a href="{{ path('actionrealisee_show', {'id': action.id}) }}" class="btn btn-outline-primary btn-sm">Voir le détail</a>
                         {% if is_granted('ROLE_ADMIN') %}
                             <a href="{{ path('actionrealisee_edit', {'id': action.id}) }}" class="btn btn-outline-secondary btn-sm">Modifier</a>

@@ -19,7 +19,7 @@ class ActionRealiseeController extends AbstractController
     #[Route('/', name: 'actionrealisee_index', methods: ['GET'])]
     public function index(ActionRealiseeRepository $repo): Response
     {
-        $actions = $repo->findBy([], ['date' => 'DESC']);
+        $actions = $repo->findBy([], ['dateDebut' => 'DESC']);
         return $this->render('actionrealisee/index.html.twig', [
             'actions' => $actions,
         ]);

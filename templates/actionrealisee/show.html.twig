@@ -1,33 +1,88 @@
 {% extends 'base.html.twig' %}
-{% block title %}Action réalisée{% endblock %}
+{% block title %}{{ action.titre }}{% endblock %}
 {% block body %}
 <div class="container mt-4">
     <a href="{{ path('actionrealisee_index') }}" class="btn btn-link">&larr; Retour à la liste</a>
-    <h1>{{ action.type|capitalize }} à {{ action.lieu }}</h1>
-    <h5 class="text-muted">{{ action.date|date('d/m/Y') }}</h5>
-    <p><strong>Description :</strong> {{ action.description }}</p>
-    <p><strong>Bénéficiaires :</strong> {{ action.beneficiaires }}</p>
-    {% if action.photos %}
-        <div class="row mb-3">
-            {% for photo in action.photos %}
-                <div class="col-md-3 col-6 mb-2">
-                    <img src="{{ asset('uploads/images/' ~ photo) }}" class="img-fluid rounded shadow-sm" alt="Photo action">
+    
+    <div class="card mt-3">
+        <div class="card-header">
+            <h1 class="mb-0">{{ action.titre }}</h1>
+            <span class="badge bg-{{ action.statut == 'realisee' ? 'success' : (action.statut == 'en_cours' ? 'warning' : 'info') }}">
+                {{ action.libelleStatut }}
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Date de début :</strong> {{ action.dateDebut|date('d/m/Y') }}</p>
                 </div>
-            {% endfor %}
+                <div class="col-md-6">
+                    <p><strong>Date de fin :</strong> {{ action.dateFin ? action.dateFin|date('d/m/Y') : 'Non définie' }}</p>
+                </div>
+            </div>
+            
+            <p><strong>Lieu :</strong> {{ action.lieu }}</p>
+            
+            {% if action.projet %}
+                <p><strong>Projet associé :</strong> {{ action.projet.nom }}</p>
+            {% endif %}
+            
+            <hr>
+            
+            <h4>Contexte</h4>
+            <p>{{ action.contexte|nl2br }}</p>
+            
+            <h4>Objectif</h4>
+            <p>{{ action.objectif|nl2br }}</p>
+            
+            <h4>Activités / Dons effectués</h4>
+            <p>{{ action.activites|nl2br }}</p>
+            
+            {% if action.montantTotal %}
+                <p><strong>Montant total dépensé :</strong> {{ action.montantTotal|number_format(0, ',', ' ') }} FCFA</p>
+            {% endif %}
+            
+            {% if action.partenaires %}
+                <p><strong>Partenaires impliqués :</strong> {{ action.partenaires }}</p>
+            {% endif %}
+            
+            {% if action.bilan %}
+                <hr>
+                <h4>Bilan / Impact</h4>
+                <div class="alert alert-success">
+                    {{ action.bilan|nl2br }}
+                </div>
+            {% endif %}
+            
+            {% if action.photos %}
+                <hr>
+                <h4>Photos</h4>
+                <div class="row mb-3">
+                    {% for photo in action.photos %}
+                        <div class="col-md-3 col-6 mb-2">
+                            <img src="{{ asset('uploads/images/' ~ photo) }}" class="img-fluid rounded shadow-sm" alt="Photo action">
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            {% if action.temoignages %}
+                <hr>
+                <h4>Témoignages</h4>
+                <div class="alert alert-info">
+                    {{ action.temoignages|nl2br }}
+                </div>
+            {% endif %}
         </div>
-    {% endif %}
-    {% if action.temoignages %}
-        <div class="alert alert-info">
-            <strong>Témoignages :</strong><br>
-            {{ action.temoignages|nl2br }}
+        <div class="card-footer">
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('actionrealisee_edit', {'id': action.id}) }}" class="btn btn-secondary">Modifier</a>
+                <form method="post" action="{{ path('actionrealisee_delete', {'id': action.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette action ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ action.id) }}">
+                    <button class="btn btn-danger">Supprimer</button>
+                </form>
+            {% endif %}
         </div>
-    {% endif %}
-    {% if is_granted('ROLE_ADMIN') %}
-        <a href="{{ path('actionrealisee_edit', {'id': action.id}) }}" class="btn btn-secondary">Modifier</a>
-        <form method="post" action="{{ path('actionrealisee_delete', {'id': action.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette action ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ action.id) }}">
-            <button class="btn btn-danger">Supprimer</button>
-        </form>
-    {% endif %}
+    </div>
 </div>
-{% endblock %} 
+{% endblock %}

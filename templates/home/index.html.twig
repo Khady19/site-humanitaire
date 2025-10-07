@@ -186,10 +186,28 @@
             {% for projet in projetsPhares %}
                 <div class="col-md-4 mb-4">
                     <div class="card h-100">
-                        <img src="{{ asset('images/' ~ projet.categorie.nom|lower ~ '.jpg') }}" class="card-img-top" alt="Image du projet {{ projet.nom }}" />
+                        {# Utiliser directement les chemins connus #}
+                        {% if 'Bien-Être et Protection des Nourrissons' in projet.nom %}
+                            <img src="/uploads/projets/bien-tre-et-protection-des-nourrissons-a-bamako.jpg" 
+                                 class="card-img-top" 
+                                 alt="Image du projet {{ projet.nom }}" 
+                                 style="height: 200px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/images/association-bg.jpg';">
+                        {% elseif 'Soutien Humanitaire' in projet.nom %}
+                            <img src="/uploads/projets/soutien-humanitaire-a-faladie.jpg" 
+                                 class="card-img-top" 
+                                 alt="Image du projet {{ projet.nom }}" 
+                                 style="height: 200px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/images/association-bg.jpg';">
+                        {% else %}
+                            <img src="/images/association-bg.jpg" 
+                                 class="card-img-top" 
+                                 alt="Image par défaut" 
+                                 style="height: 200px; object-fit: cover;">
+                        {% endif %}
                         <div class="card-body">
                             <h3 class="card-title">{{ projet.nom }}</h3>
-                            <p class="card-text">{{ projet.description|slice(0, 150) }}...</p>
+                            <p class="card-text">{{ projet.description|striptags|slice(0, 150) }}...</p>
                             <a href="{{ path('projet_show', {'id': projet.id}) }}" class="btn btn-primary">En savoir plus</a>
                         </div>
                     </div>

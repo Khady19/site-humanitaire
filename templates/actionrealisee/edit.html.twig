@@ -3,7 +3,7 @@
 {% block body %}
 <div class="container mt-4">
     <h1>Modifier action réalisée</h1>
-    {{ form_start(form) }}
+    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
         {{ form_widget(form) }}
         <button class="btn btn-primary mt-3">Mettre à jour</button>
         <a href="{{ path('actionrealisee_index') }}" class="btn btn-link">Annuler</a>
